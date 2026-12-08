@@ -65,10 +65,10 @@ def score_areas(df, scaled, weights):
 def draw_map(geo, data, color, **kwargs):
     hover = ["neighborhood", "afternoon_heat_index_f", "tree_cover_2024_pct",
              "tree_change_2019_2024_pts", "open_ground_pct", "action"]
-    fig = px.choropleth_mapbox(
+    fig = px.choropleth_map(
         data, geojson=geo, locations="area_id", featureidkey="properties.area_id",
         color=color, hover_name="neighborhood", hover_data={c: True for c in hover} | {"area_id": False},
-        labels=LABELS, mapbox_style="carto-darkmatter", center=BOSTON, zoom=10.6,
+        labels=LABELS, map_style="carto-darkmatter", center=BOSTON, zoom=10.6,
         opacity=0.8, **kwargs,
     )
     fig.update_traces(marker_line_width=0.3, marker_line_color="#0B0D10")
